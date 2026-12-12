@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AtlasFiles.Core</RootNamespace>
+    <AssemblyName>AtlasFiles.Core</AssemblyName>
+    <Description>Archive, search, disk, and file engines for Atlas Files. No WPF.</Description>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
+</Project>

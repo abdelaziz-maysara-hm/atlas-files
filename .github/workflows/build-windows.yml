@@ -1,0 +1,64 @@
+name: Build Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-publish:
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore AtlasFiles.slnx
+
+      - name: Build
+        run: dotnet build AtlasFiles.slnx --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test AtlasFiles.slnx --configuration Release --no-build --verbosity normal
+
+      - name: Publish single-file Windows x64
+        run: >
+          dotnet publish src/AtlasFiles.App/AtlasFiles.App.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:EnableCompressionInSingleFile=true
+          -p:DebugType=none
+          -p:DebugSymbols=false
+          -o ${{ github.workspace }}\publish
+
+      - name: Verify published executable
+        shell: pwsh
+        run: |
+          $exe = Join-Path "${{ github.workspace }}" "publish\AtlasFiles.exe"
+          if (-not (Test-Path $exe)) { throw "AtlasFiles.exe was not published" }
+          foreach ($arg in @("--version", "--self-test")) {
+            $proc = Start-Process -FilePath $exe -ArgumentList $arg -Wait -PassThru -NoNewWindow
+            if ($null -eq $proc.ExitCode) { throw "$arg produced no exit code" }
+            if ($proc.ExitCode -ne 0) { throw "$arg failed with exit code $($proc.ExitCode)" }
+            Write-Host "$arg exit code $($proc.ExitCode)"
+          }
+
+      - name: Upload AtlasFiles-win-x64
+        uses: actions/upload-artifact@v4
+        with:
+          name: AtlasFiles-win-x64
+          path: publish/AtlasFiles.exe
+          if-no-files-found: error

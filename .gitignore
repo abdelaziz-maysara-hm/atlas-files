@@ -1,0 +1,61 @@
+# Build output — never commit binaries
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+publish/
+artifacts/
+*.exe
+*.dll
+*.pdb
+*.so
+*.dylib
+*.app
+*.msi
+*.zip
+*.7z
+*.nupkg
+*.snupkg
+
+# .NET / Visual Studio
+.vs/
+*.user
+*.userosscache
+*.suo
+*.cache
+*.rsuser
+*.sln.docstates
+*.userprefs
+project.lock.json
+project.fragment.lock.json
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]uild/
+msbuild.binlog
+*.binlog
+
+# NuGet
+*.nuget.props
+*.nuget.targets
+packages/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Test leftovers
+*.received.*
+coverage/
+coverage.*
+*.coverage
+*.coveragexml
